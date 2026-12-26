@@ -1,0 +1,104 @@
+[
+  {
+    "_id": "doc-in-001",
+    "name": "Dr. Rajesh Sharma",
+    "email": "rajesh.sharma@prescripto.in",
+    "speciality": "General physician",
+    "degree": "MBBS, MD (Internal Medicine)",
+    "experience": "12 Years",
+    "about": "Dr. Rajesh Sharma specializes in preventive healthcare, chronic lifestyle disorders, and acute general medicine with over a decade of clinical experience.",
+    "available": true,
+    "fees": 500,
+    "address": {
+      "line1": "24 Connaught Place",
+      "line2": "New Delhi, Delhi 110001"
+    },
+    "image": "doc1.png",
+    "slots_booked": {}
+  },
+  {
+    "_id": "doc-in-002",
+    "name": "Dr. Priya Nair",
+    "email": "priya.nair@prescripto.in",
+    "speciality": "Gynecologist",
+    "degree": "MBBS, MS (OBG)",
+    "experience": "9 Years",
+    "about": "Dr. Priya Nair provides comprehensive women's healthcare, prenatal counseling, and minimally invasive gynecological care.",
+    "available": true,
+    "fees": 700,
+    "address": {
+      "line1": "12 MG Road, Indiranagar",
+      "line2": "Bengaluru, Karnataka 560038"
+    },
+    "image": "doc2.png",
+    "slots_booked": {}
+  },
+  {
+    "_id": "doc-in-003",
+    "name": "Dr. Vikram Patel",
+    "email": "vikram.patel@prescripto.in",
+    "speciality": "Dermatologist",
+    "degree": "MBBS, MD (Dermatology)",
+    "experience": "7 Years",
+    "about": "Dr. Vikram Patel focuses on clinical dermatology, acne and eczema management, hair disorders, and evidence-based skin care.",
+    "available": true,
+    "fees": 600,
+    "address": {
+      "line1": "48 CG Road, Navrangpura",
+      "line2": "Ahmedabad, Gujarat 380009"
+    },
+    "image": "doc3.png",
+    "slots_booked": {}
+  },
+  {
+    "_id": "doc-in-004",
+    "name": "Dr. Ananya Deshmukh",
+    "email": "ananya.deshmukh@prescripto.in",
+    "speciality": "Pediatricians",
+    "degree": "MBBS, MD (Pediatrics)",
+    "experience": "8 Years",
+    "about": "Dr. Ananya Deshmukh offers compassionate care for newborns, children, and adolescents including immunizations and developmental monitoring.",
+    "available": true,
+    "fees": 550,
+    "address": {
+      "line1": "19 Baner Road",
+      "line2": "Pune, Maharashtra 411045"
+    },
+    "image": "doc4.png",
+    "slots_booked": {}
+  },
+  {
+    "_id": "doc-in-005",
+    "name": "Dr. Arvind Kulkarni",
+    "email": "arvind.kulkarni@prescripto.in",
+    "speciality": "Neurologist",
+    "degree": "MBBS, DM (Neurology)",
+    "experience": "14 Years",
+    "about": "Dr. Arvind Kulkarni is experienced in diagnosing and treating migraines, epilepsy, stroke recovery, and peripheral nerve disorders.",
+    "available": true,
+    "fees": 900,
+    "address": {
+      "line1": "76 Jubilee Hills",
+      "line2": "Hyderabad, Telangana 500033"
+    },
+    "image": "doc5.png",
+    "slots_booked": {}
+  },
+  {
+    "_id": "doc-in-006",
+    "name": "Dr. Meera Iyer",
+    "email": "meera.iyer@prescripto.in",
+    "speciality": "Gastroenterologist",
+    "degree": "MBBS, DM (Gastroenterology)",
+    "experience": "10 Years",
+    "about": "Dr. Meera Iyer specializes in digestive health, liver care, endoscopy, and management of acid reflux and inflammatory bowel conditions.",
+    "available": true,
+    "fees": 800,
+    "address": {
+      "line1": "10 Anna Salai, Teynampet",
+      "line2": "Chennai, Tamil Nadu 600018"
+    },
+    "image": "doc6.png",
+    "slots_booked": {}
+  }
+]

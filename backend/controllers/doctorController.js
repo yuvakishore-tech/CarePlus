@@ -54,7 +54,7 @@ const appointmentCancel = async (req, res) => {
 
         const appointmentData = await appointmentModel.findById(appointmentId)
         if (appointmentData && appointmentData.docId === docId) {
-            await appointmentModel.findByIdAndUpdate(appointmentId, { cancelled: true })
+            appointmentModel.updateById(appointmentId, { cancelled: true })
             return res.json({ success: true, message: 'Appointment Cancelled' })
         }
 
@@ -75,7 +75,7 @@ const appointmentComplete = async (req, res) => {
 
         const appointmentData = await appointmentModel.findById(appointmentId)
         if (appointmentData && appointmentData.docId === docId) {
-            await appointmentModel.findByIdAndUpdate(appointmentId, { isCompleted: true })
+            appointmentModel.updateById(appointmentId, { isCompleted: true })
             return res.json({ success: true, message: 'Appointment Completed' })
         }
 
@@ -92,7 +92,7 @@ const appointmentComplete = async (req, res) => {
 const doctorList = async (req, res) => {
     try {
 
-        const doctors = await doctorModel.find({}).select(['-password', '-email'])
+        const doctors = doctorModel.find({}).map(({ password, email, ...rest }) => rest)
         res.json({ success: true, doctors })
 
     } catch (error) {
@@ -109,7 +109,7 @@ const changeAvailablity = async (req, res) => {
         const { docId } = req.body
 
         const docData = await doctorModel.findById(docId)
-        await doctorModel.findByIdAndUpdate(docId, { available: !docData.available })
+        doctorModel.updateById(docId, { available: !docData.available })
         res.json({ success: true, message: 'Availablity Changed' })
 
     } catch (error) {
@@ -123,7 +123,8 @@ const doctorProfile = async (req, res) => {
     try {
 
         const { docId } = req.body
-        const profileData = await doctorModel.findById(docId).select('-password')
+        const foundDoctor = doctorModel.findById(docId)
+        const profileData = foundDoctor ? (({ password, ...rest }) => rest)(foundDoctor) : null
 
         res.json({ success: true, profileData })
 
@@ -139,7 +140,7 @@ const updateDoctorProfile = async (req, res) => {
 
         const { docId, fees, address, available } = req.body
 
-        await doctorModel.findByIdAndUpdate(docId, { fees, address, available })
+        doctorModel.updateById(docId, { fees, address, available })
 
         res.json({ success: true, message: 'Profile Updated' })
 

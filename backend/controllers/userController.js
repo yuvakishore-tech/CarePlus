@@ -1,3 +1,4 @@
+
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import validator from "validator";
@@ -8,36 +9,36 @@ import { v2 as cloudinary } from 'cloudinary'
 import stripe from "stripe";
 import razorpay from 'razorpay';
 
-// Gateway Initialize
-const stripeInstance = new stripe(process.env.STRIPE_SECRET_KEY)
-const razorpayInstance = new razorpay({
-    key_id: process.env.RAZORPAY_KEY_ID,
-    key_secret: process.env.RAZORPAY_KEY_SECRET,
-})
+// Gateway Initialize (optional during local development)
+const stripeInstance = process.env.STRIPE_SECRET_KEY
+    ? new stripe(process.env.STRIPE_SECRET_KEY)
+    : null;
+
+const razorpayInstance = process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET
+    ? new razorpay({
+        key_id: process.env.RAZORPAY_KEY_ID,
+        key_secret: process.env.RAZORPAY_KEY_SECRET,
+    })
+    : null;
 
 // API to register user
 const registerUser = async (req, res) => {
-
     try {
         const { name, email, password } = req.body;
 
-        // checking for all data to register user
         if (!name || !email || !password) {
             return res.json({ success: false, message: 'Missing Details' })
         }
 
-        // validating email format
         if (!validator.isEmail(email)) {
             return res.json({ success: false, message: "Please enter a valid email" })
         }
 
-        // validating strong password
         if (password.length < 8) {
             return res.json({ success: false, message: "Please enter a strong password" })
         }
 
-        // hashing user password
-        const salt = await bcrypt.genSalt(10); // the more no. round the more time it will take
+        const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(password, salt)
 
         const userData = {
@@ -46,8 +47,7 @@ const registerUser = async (req, res) => {
             password: hashedPassword,
         }
 
-        const newUser = new userModel(userData)
-        const user = await newUser.save()
+        const user = userModel.create(userData)
         const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET)
 
         res.json({ success: true, token })
@@ -60,7 +60,6 @@ const registerUser = async (req, res) => {
 
 // API to login user
 const loginUser = async (req, res) => {
-
     try {
         const { email, password } = req.body;
         const user = await userModel.findOne({ email })
@@ -86,10 +85,10 @@ const loginUser = async (req, res) => {
 
 // API to get user profile data
 const getProfile = async (req, res) => {
-
     try {
         const { userId } = req.body
-        const userData = await userModel.findById(userId).select('-password')
+        const foundUser = userModel.findById(userId)
+        const userData = foundUser ? (({ password, ...rest }) => rest)(foundUser) : null
 
         res.json({ success: true, userData })
 
@@ -101,9 +100,7 @@ const getProfile = async (req, res) => {
 
 // API to update user profile
 const updateProfile = async (req, res) => {
-
     try {
-
         const { userId, name, phone, address, dob, gender } = req.body
         const imageFile = req.file
 
@@ -111,15 +108,22 @@ const updateProfile = async (req, res) => {
             return res.json({ success: false, message: "Data Missing" })
         }
 
-        await userModel.findByIdAndUpdate(userId, { name, phone, address: JSON.parse(address), dob, gender })
+        userModel.updateById(userId, {
+            name,
+            phone,
+            address: JSON.parse(address),
+            dob,
+            gender
+        })
 
         if (imageFile) {
-
-            // upload image to cloudinary
-            const imageUpload = await cloudinary.uploader.upload(imageFile.path, { resource_type: "image" })
+            const imageUpload = await cloudinary.uploader.upload(
+                imageFile.path,
+                { resource_type: "image" }
+            )
             const imageURL = imageUpload.secure_url
 
-            await userModel.findByIdAndUpdate(userId, { image: imageURL })
+            userModel.updateById(userId, { image: imageURL })
         }
 
         res.json({ success: true, message: 'Profile Updated' })
@@ -130,13 +134,12 @@ const updateProfile = async (req, res) => {
     }
 }
 
-// API to book appointment 
+// API to book appointment
 const bookAppointment = async (req, res) => {
-
     try {
-
         const { userId, docId, slotDate, slotTime } = req.body
-        const docData = await doctorModel.findById(docId).select("-password")
+        const foundDoctor = doctorModel.findById(docId)
+        const docData = foundDoctor ? (({ password, ...rest }) => rest)(foundDoctor) : null
 
         if (!docData.available) {
             return res.json({ success: false, message: 'Doctor Not Available' })
@@ -144,7 +147,6 @@ const bookAppointment = async (req, res) => {
 
         let slots_booked = docData.slots_booked
 
-        // checking for slot availablity 
         if (slots_booked[slotDate]) {
             if (slots_booked[slotDate].includes(slotTime)) {
                 return res.json({ success: false, message: 'Slot Not Available' })
@@ -157,7 +159,8 @@ const bookAppointment = async (req, res) => {
             slots_booked[slotDate].push(slotTime)
         }
 
-        const userData = await userModel.findById(userId).select("-password")
+        const foundUser = userModel.findById(userId)
+        const userData = foundUser ? (({ password, ...rest }) => rest)(foundUser) : null
 
         delete docData.slots_booked
 
@@ -172,11 +175,9 @@ const bookAppointment = async (req, res) => {
             date: Date.now()
         }
 
-        const newAppointment = new appointmentModel(appointmentData)
-        await newAppointment.save()
+        appointmentModel.create(appointmentData)
 
-        // save new slots data in docData
-        await doctorModel.findByIdAndUpdate(docId, { slots_booked })
+        doctorModel.updateById(docId, { slots_booked })
 
         res.json({ success: true, message: 'Appointment Booked' })
 
@@ -184,24 +185,20 @@ const bookAppointment = async (req, res) => {
         console.log(error)
         res.json({ success: false, message: error.message })
     }
-
 }
 
 // API to cancel appointment
 const cancelAppointment = async (req, res) => {
     try {
-
         const { userId, appointmentId } = req.body
         const appointmentData = await appointmentModel.findById(appointmentId)
 
-        // verify appointment user 
         if (appointmentData.userId !== userId) {
             return res.json({ success: false, message: 'Unauthorized action' })
         }
 
-        await appointmentModel.findByIdAndUpdate(appointmentId, { cancelled: true })
+        appointmentModel.updateById(appointmentId, { cancelled: true })
 
-        // releasing doctor slot 
         const { docId, slotDate, slotTime } = appointmentData
 
         const doctorData = await doctorModel.findById(docId)
@@ -210,7 +207,7 @@ const cancelAppointment = async (req, res) => {
 
         slots_booked[slotDate] = slots_booked[slotDate].filter(e => e !== slotTime)
 
-        await doctorModel.findByIdAndUpdate(docId, { slots_booked })
+        doctorModel.updateById(docId, { slots_booked })
 
         res.json({ success: true, message: 'Appointment Cancelled' })
 
@@ -220,10 +217,9 @@ const cancelAppointment = async (req, res) => {
     }
 }
 
-// API to get user appointments for frontend my-appointments page
+// API to get user appointments
 const listAppointment = async (req, res) => {
     try {
-
         const { userId } = req.body
         const appointments = await appointmentModel.find({ userId })
 
@@ -235,25 +231,32 @@ const listAppointment = async (req, res) => {
     }
 }
 
-// API to make payment of appointment using razorpay
+// API to make payment using Razorpay
 const paymentRazorpay = async (req, res) => {
     try {
+        if (!razorpayInstance) {
+            return res.json({
+                success: false,
+                message: "Razorpay is not configured"
+            });
+        }
 
         const { appointmentId } = req.body
         const appointmentData = await appointmentModel.findById(appointmentId)
 
         if (!appointmentData || appointmentData.cancelled) {
-            return res.json({ success: false, message: 'Appointment Cancelled or not found' })
+            return res.json({
+                success: false,
+                message: 'Appointment Cancelled or not found'
+            })
         }
 
-        // creating options for razorpay payment
         const options = {
             amount: appointmentData.amount * 100,
             currency: process.env.CURRENCY,
             receipt: appointmentId,
         }
 
-        // creation of an order
         const order = await razorpayInstance.orders.create(options)
 
         res.json({ success: true, order })
@@ -264,14 +267,24 @@ const paymentRazorpay = async (req, res) => {
     }
 }
 
-// API to verify payment of razorpay
+// API to verify Razorpay payment
 const verifyRazorpay = async (req, res) => {
     try {
+        if (!razorpayInstance) {
+            return res.json({
+                success: false,
+                message: "Razorpay is not configured"
+            });
+        }
+
         const { razorpay_order_id } = req.body
         const orderInfo = await razorpayInstance.orders.fetch(razorpay_order_id)
 
         if (orderInfo.status === 'paid') {
-            await appointmentModel.findByIdAndUpdate(orderInfo.receipt, { payment: true })
+            appointmentModel.updateById(
+                orderInfo.receipt,
+                { payment: true }
+            )
             res.json({ success: true, message: "Payment Successful" })
         }
         else {
@@ -283,9 +296,15 @@ const verifyRazorpay = async (req, res) => {
     }
 }
 
-// API to make payment of appointment using Stripe
+// API to make payment using Stripe
 const paymentStripe = async (req, res) => {
     try {
+        if (!stripeInstance) {
+            return res.json({
+                success: false,
+                message: "Stripe is not configured"
+            });
+        }
 
         const { appointmentId } = req.body
         const { origin } = req.headers
@@ -293,7 +312,10 @@ const paymentStripe = async (req, res) => {
         const appointmentData = await appointmentModel.findById(appointmentId)
 
         if (!appointmentData || appointmentData.cancelled) {
-            return res.json({ success: false, message: 'Appointment Cancelled or not found' })
+            return res.json({
+                success: false,
+                message: 'Appointment Cancelled or not found'
+            })
         }
 
         const currency = process.env.CURRENCY.toLocaleLowerCase()
@@ -324,14 +346,20 @@ const paymentStripe = async (req, res) => {
     }
 }
 
+// API to verify Stripe payment
 const verifyStripe = async (req, res) => {
     try {
-
         const { appointmentId, success } = req.body
 
         if (success === "true") {
-            await appointmentModel.findByIdAndUpdate(appointmentId, { payment: true })
-            return res.json({ success: true, message: 'Payment Successful' })
+            appointmentModel.updateById(
+                appointmentId,
+                { payment: true }
+            )
+            return res.json({
+                success: true,
+                message: 'Payment Successful'
+            })
         }
 
         res.json({ success: false, message: 'Payment Failed' })
@@ -340,7 +368,6 @@ const verifyStripe = async (req, res) => {
         console.log(error)
         res.json({ success: false, message: error.message })
     }
-
 }
 
 export {

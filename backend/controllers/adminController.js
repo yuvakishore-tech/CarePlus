@@ -46,7 +46,7 @@ const appointmentCancel = async (req, res) => {
     try {
 
         const { appointmentId } = req.body
-        await appointmentModel.findByIdAndUpdate(appointmentId, { cancelled: true })
+        appointmentModel.updateById(appointmentId, { cancelled: true })
 
         res.json({ success: true, message: 'Appointment Cancelled' })
 
@@ -102,8 +102,7 @@ const addDoctor = async (req, res) => {
             date: Date.now()
         }
 
-        const newDoctor = new doctorModel(doctorData)
-        await newDoctor.save()
+        doctorModel.create(doctorData)
         res.json({ success: true, message: 'Doctor Added' })
 
     } catch (error) {
@@ -116,7 +115,7 @@ const addDoctor = async (req, res) => {
 const allDoctors = async (req, res) => {
     try {
 
-        const doctors = await doctorModel.find({}).select('-password')
+        const doctors = doctorModel.find({}).map(({ password, ...rest }) => rest)
         res.json({ success: true, doctors })
 
     } catch (error) {

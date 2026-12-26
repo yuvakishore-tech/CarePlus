@@ -7,6 +7,7 @@ import userRouter from "./routes/userRoute.js"
 import doctorRouter from "./routes/doctorRoute.js"
 import adminRouter from "./routes/adminRoute.js"
 import medicineRouter from "./routes/medicineRoute.js"
+import pharmacyRouter from "./routes/pharmacyRoute.js"
 
 // app config
 const app = express()
@@ -23,6 +24,7 @@ app.use("/api/user", userRouter)
 app.use("/api/admin", adminRouter)
 app.use("/api/doctor", doctorRouter)
 app.use("/api/medicine", medicineRouter)
+app.use("/api/pharmacy", pharmacyRouter)
 
 app.get("/", (req, res) => {
   res.send("API Working")

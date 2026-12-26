@@ -20,8 +20,7 @@ const addMedicine = async (req, res) => {
             expiryDate
         };
 
-        const newMedicine = new medicineModel(medicineData);
-        await newMedicine.save();
+        medicineModel.create(medicineData);
 
         res.json({ success: true, message: "Medicine Added" });
 
@@ -35,7 +34,7 @@ const addMedicine = async (req, res) => {
 // API to get all medicines
 const allMedicines = async (req, res) => {
     try {
-        const medicines = await medicineModel.find({});
+        const medicines = medicineModel.find({});
 
         res.json({ success: true, medicines });
 
@@ -71,11 +70,7 @@ const updateMedicine = async (req, res) => {
             }
         });
 
-        const updatedMedicine = await medicineModel.findByIdAndUpdate(
-            medicineId,
-            updateData,
-            { new: true, runValidators: true }
-        );
+        const updatedMedicine = medicineModel.updateById(medicineId, updateData);
 
         if (!updatedMedicine) {
             return res.json({ success: false, message: "Medicine not found" });
@@ -99,7 +94,7 @@ const deleteMedicine = async (req, res) => {
             return res.json({ success: false, message: "Medicine ID is required" });
         }
 
-        const medicine = await medicineModel.findByIdAndDelete(medicineId);
+        const medicine = medicineModel.deleteById(medicineId);
 
         if (!medicine) {
             return res.json({ success: false, message: "Medicine not found" });

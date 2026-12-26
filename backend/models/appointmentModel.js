@@ -1,18 +1,85 @@
-import mongoose from "mongoose"
+import fs from "fs";
+import path from "path";
+import crypto from "crypto";
+import { fileURLToPath } from "url";
 
-const appointmentSchema = new mongoose.Schema({
-    userId: { type: String, required: true },
-    docId: { type: String, required: true },
-    slotDate: { type: String, required: true },
-    slotTime: { type: String, required: true },
-    userData: { type: Object, required: true },
-    docData: { type: Object, required: true },
-    amount: { type: Number, required: true },
-    date: { type: Number, required: true },
-    cancelled: { type: Boolean, default: false },
-    payment: { type: Boolean, default: false },
-    isCompleted: { type: Boolean, default: false }
-})
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const filePath = path.resolve(__dirname, "../data/appointments.json");
 
-const appointmentModel = mongoose.models.appointment || mongoose.model("appointment", appointmentSchema)
-export default appointmentModel
+const readAll = () => {
+    if (!fs.existsSync(filePath)) {
+        fs.mkdirSync(path.dirname(filePath), { recursive: true });
+        fs.writeFileSync(filePath, "[]", "utf-8");
+        return [];
+    }
+    const raw = fs.readFileSync(filePath, "utf-8").trim();
+    return raw ? JSON.parse(raw) : [];
+};
+
+const writeAll = (records) => {
+    fs.mkdirSync(path.dirname(filePath), { recursive: true });
+    fs.writeFileSync(filePath, JSON.stringify(records, null, 2), "utf-8");
+};
+
+const matchesQuery = (record, query = {}) => {
+    return Object.entries(query).every(([key, value]) => record[key] === value);
+};
+
+const appointmentModel = {
+    find: (query = {}) => {
+        const records = readAll();
+        return records.filter((item) => matchesQuery(item, query));
+    },
+
+    findById: (id) => {
+        const records = readAll();
+        return records.find((item) => item._id === id) || null;
+    },
+
+    findOne: (query = {}) => {
+        const records = readAll();
+        return records.find((item) => matchesQuery(item, query)) || null;
+    },
+
+    create: (data) => {
+        const records = readAll();
+        const newRecord = {
+            _id: data._id || crypto.randomUUID(),
+            userId: data.userId,
+            docId: data.docId,
+            slotDate: data.slotDate,
+            slotTime: data.slotTime,
+            userData: data.userData,
+            docData: data.docData,
+            amount: Number(data.amount),
+            date: data.date ?? Date.now(),
+            cancelled: data.cancelled ?? false,
+            payment: data.payment ?? false,
+            isCompleted: data.isCompleted ?? false,
+        };
+        records.push(newRecord);
+        writeAll(records);
+        return newRecord;
+    },
+
+    updateById: (id, updates) => {
+        const records = readAll();
+        const index = records.findIndex((item) => item._id === id);
+        if (index === -1) return null;
+        records[index] = { ...records[index], ...updates, _id: records[index]._id };
+        writeAll(records);
+        return records[index];
+    },
+
+    deleteById: (id) => {
+        const records = readAll();
+        const index = records.findIndex((item) => item._id === id);
+        if (index === -1) return null;
+        const [deleted] = records.splice(index, 1);
+        writeAll(records);
+        return deleted;
+    },
+};
+
+export default appointmentModel;
