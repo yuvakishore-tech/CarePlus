@@ -1,7 +1,7 @@
-# Prescripto - Hospital Management System
+# CarePlus - Hospital Management System
 
 ## Description
-**Prescripto** is a comprehensive Hospital Management System built on the MERN stack to enhance hospital operations. This system includes features such as secure user authentication, efficient appointment scheduling, patient record management, and real-time communication between doctors and patients. It provides a scalable and user-friendly platform to streamline healthcare workflows and improve the hospital experience.
+**CarePlus** is a comprehensive Hospital Management System built on the MERN stack to enhance hospital operations. This system includes features such as secure user authentication, efficient appointment scheduling, patient record management, and real-time communication between doctors and patients. It provides a scalable and user-friendly platform to streamline healthcare workflows and improve the hospital experience.
 
 ## Features
 - **User Authentication**: Secure login for patients, doctors, and administrators.
@@ -78,11 +78,11 @@ Hospital Management, MERN Stack, MongoDB, Express.js, React, Node.js, Healthcare
 Niraj Kumar [Github](https://github.com/meniraj07)
 
 # Deployment Links
-[Prescripto Backend](https://prescriptobackend-4ylq.onrender.com)
+[CarePlus Backend](https://prescriptobackend-4ylq.onrender.com)
 
-[Prescripto Patient Panel](https://prescripto-hospital-management-system.vercel.app/)
+[CarePlus Patient Panel](https://prescripto-hospital-management-system.vercel.app/)
 
-[Prescripto Admin/Doctor Panel](https://prescripto-hospital-management-system-c29o.vercel.app/)
+[CarePlus Admin/Doctor Panel](https://prescripto-hospital-management-system-c29o.vercel.app/)
 
 # Contact
 For any questions or feedback, please contact [Niraj Kumar](https://www.linkedin.com/in/nirajkumar-nk/)

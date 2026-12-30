@@ -7,7 +7,13 @@ const Footer = () => {
       <div className='flex flex-col sm:grid grid-cols-[3fr_1fr_1fr] gap-14 my-10  mt-40 text-sm'>
 
         <div>
-          <img className='mb-5 w-40' src={assets.logo} alt="" />
+          <div className='flex items-center gap-2 mb-5 select-none'>
+            <svg className='w-8 h-8 flex-shrink-0' viewBox='0 0 36 36' fill='none' xmlns='http://www.w3.org/2000/svg'>
+              <rect width='36' height='36' rx='10' fill='#5F6FFF' />
+              <path d='M18 10V26M10 18H26' stroke='white' strokeWidth='3.5' strokeLinecap='round' />
+            </svg>
+            <span className='text-2xl font-bold tracking-tight text-[#000B6D]'>Care<span className='text-primary'>Plus</span></span>
+          </div>
           <p className='w-full md:w-2/3 text-gray-600 leading-6'>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>
         </div>
 
@@ -25,7 +31,7 @@ const Footer = () => {
           <p className='text-xl font-medium mb-5'>GET IN TOUCH</p>
           <ul className='flex flex-col gap-2 text-gray-600'>
             <li>+1-212-456-7890</li>
-            <li>prescripto@gmail.com</li>
+            <li>careplus@gmail.com</li>
           </ul>
         </div>
 
@@ -33,7 +39,7 @@ const Footer = () => {
 
       <div>
         <hr />
-        <p className='py-5 text-sm text-center'>Copyright 2024 @ Prescripto.com - All Right Reserved.</p>
+        <p className='py-5 text-sm text-center'>Copyright 2024 @ CarePlus.com - All Right Reserved.</p>
       </div>
 
     </div>

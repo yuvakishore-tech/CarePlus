@@ -18,7 +18,13 @@ const Navbar = () => {
 
   return (
     <div className='flex items-center justify-between text-sm py-4 mb-5 border-b border-b-[#ADADAD]'>
-      <img onClick={() => navigate('/')} className='w-44 cursor-pointer' src={assets.logo} alt="" />
+      <div onClick={() => navigate('/')} className='flex items-center gap-2 cursor-pointer select-none'>
+        <svg className='w-8 h-8 flex-shrink-0' viewBox='0 0 36 36' fill='none' xmlns='http://www.w3.org/2000/svg'>
+          <rect width='36' height='36' rx='10' fill='#5F6FFF' />
+          <path d='M18 10V26M10 18H26' stroke='white' strokeWidth='3.5' strokeLinecap='round' />
+        </svg>
+        <span className='text-2xl font-bold tracking-tight text-[#000B6D]'>Care<span className='text-primary'>Plus</span></span>
+      </div>
       <ul className='md:flex items-start gap-5 font-medium hidden'>
         <NavLink to='/' >
           <li className='py-1'>HOME</li>
@@ -50,6 +56,8 @@ const Navbar = () => {
               <img className='w-2.5' src={assets.dropdown_icon} alt="" />
               <div className='absolute top-0 right-0 pt-14 text-base font-medium text-gray-600 z-20 hidden group-hover:block'>
                 <div className='min-w-48 bg-gray-50 rounded flex flex-col gap-4 p-4'>
+                  <p onClick={() => navigate('/doctors')} className='hover:text-black cursor-pointer'>Book Appointment</p>
+                  <p onClick={() => navigate('/pharmacy')} className='hover:text-black cursor-pointer'>Pharmacy</p>
                   <p onClick={() => navigate('/my-profile')} className='hover:text-black cursor-pointer'>My Profile</p>
                   <p onClick={() => navigate('/my-appointments')} className='hover:text-black cursor-pointer'>My Appointments</p>
                   <p onClick={logout} className='hover:text-black cursor-pointer'>Logout</p>
@@ -63,7 +71,13 @@ const Navbar = () => {
         {/* ---- Mobile Menu ---- */}
         <div className={`md:hidden ${showMenu ? 'fixed w-full' : 'h-0 w-0'} right-0 top-0 bottom-0 z-20 overflow-hidden bg-white transition-all`}>
           <div className='flex items-center justify-between px-5 py-6'>
-            <img src={assets.logo} className='w-36' alt="" />
+            <div className='flex items-center gap-2 select-none'>
+              <svg className='w-7 h-7 flex-shrink-0' viewBox='0 0 36 36' fill='none' xmlns='http://www.w3.org/2000/svg'>
+                <rect width='36' height='36' rx='10' fill='#5F6FFF' />
+                <path d='M18 10V26M10 18H26' stroke='white' strokeWidth='3.5' strokeLinecap='round' />
+              </svg>
+              <span className='text-xl font-bold tracking-tight text-[#000B6D]'>Care<span className='text-primary'>Plus</span></span>
+            </div>
             <img onClick={() => setShowMenu(false)} src={assets.cross_icon} className='w-7' alt="" />
           </div>
           <ul className='flex flex-col items-center gap-2 mt-5 px-5 text-lg font-medium'>

@@ -10,7 +10,15 @@ const SpecialityMenu = () => {
             <div className='flex sm:justify-center gap-4 pt-5 w-full overflow-scroll '>
                 {specialityData.map((item, index) => (
                     <Link to={`/doctors/${item.speciality}`} onClick={() => scrollTo(0, 0)} className='flex flex-col items-center text-xs cursor-pointer flex-shrink-0 hover:translate-y-[-10px] transition-all duration-500' key={index}>
-                        <img className='w-16 sm:w-24 mb-2 ' src={item.image} alt="" />
+                        <img
+                            className='w-16 h-16 sm:w-24 sm:h-24 mb-2 rounded-full object-cover border border-[#C9D8FF] bg-[#EAEFFF]'
+                            src={item.image}
+                            alt={item.speciality}
+                            onError={(e) => {
+                                e.currentTarget.onerror = null
+                                e.currentTarget.style.display = 'none'
+                            }}
+                        />
                         <p>{item.speciality}</p>
                     </Link>
                 ))}

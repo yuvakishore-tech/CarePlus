@@ -156,6 +156,11 @@ const Appointment = () => {
                     </div>
 
                     <p className='text-gray-600 font-medium mt-4'>Appointment fee: <span className='text-gray-800'>{currencySymbol}{docInfo.fees}</span> </p>
+                    {Array.isArray(docInfo.leaves) && docInfo.leaves.length > 0 && (
+                        <div className='mt-3 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded px-3 py-2 inline-block'>
+                            <span className='font-medium'>Scheduled leave dates:</span> {docInfo.leaves.join(', ')}
+                        </div>
+                    )}
                 </div>
             </div>
 

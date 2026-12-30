@@ -99,6 +99,61 @@
       "line2": "Chennai, Tamil Nadu 600018"
     },
     "image": "doc6.png",
-    "slots_booked": {}
+    "slots_booked": {},
+    "leaves": []
+  },
+  {
+    "_id": "doc-in-007",
+    "name": "Dr. Kavita Rao",
+    "email": "kavita.rao@prescripto.in",
+    "speciality": "Dental",
+    "degree": "BDS, MDS (Orthodontics)",
+    "experience": "9 Years",
+    "about": "Dr. Kavita Rao specializes in orthodontics, dental implants, preventive oral care, and painless root canal treatments.",
+    "available": true,
+    "fees": 600,
+    "address": {
+      "line1": "32 Indiranagar 100 Feet Road",
+      "line2": "Bengaluru, Karnataka 560038"
+    },
+    "image": "doc7.png",
+    "slots_booked": {},
+    "leaves": ["2027-01-05"]
+  },
+  {
+    "_id": "doc-in-008",
+    "name": "Dr. Siddharth Verma",
+    "email": "siddharth.verma@prescripto.in",
+    "speciality": "Dental",
+    "degree": "BDS, MDS (Prosthodontics)",
+    "experience": "6 Years",
+    "about": "Dr. Siddharth Verma focuses on cosmetic dentistry, crowns and bridges, pediatric dental care, and routine scaling.",
+    "available": true,
+    "fees": 500,
+    "address": {
+      "line1": "15 Banjara Hills Road No. 12",
+      "line2": "Hyderabad, Telangana 500034"
+    },
+    "image": "doc8.png",
+    "slots_booked": {},
+    "leaves": ["2027-01-12"]
+  },
+  {
+    "_id": "doc_ind_007",
+    "name": "Dr. Arjun Menon",
+    "email": "arjun.menon@careplus.in",
+    "speciality": "Pulmonologist",
+    "degree": "MBBS, MD (Pulmonary Medicine)",
+    "experience": "11 Years",
+    "about": "Dr. Arjun Menon specializes in asthma, COPD, sleep apnea, interstitial lung diseases, and respiratory critical care.",
+    "available": true,
+    "fees": 750,
+    "address": {
+      "line1": "88 Panampilly Nagar",
+      "line2": "Kochi, Kerala 682036"
+    },
+    "image": "doc7.png",
+    "slots_booked": {},
+    "leaves": []
   }
 ]
