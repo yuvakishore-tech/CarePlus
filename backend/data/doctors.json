@@ -2,7 +2,7 @@
   {
     "_id": "doc-in-001",
     "name": "Dr. Rajesh Sharma",
-    "email": "rajesh.sharma@prescripto.in",
+    "email": "rajesh.sharma@careplus.in",
     "speciality": "General physician",
     "degree": "MBBS, MD (Internal Medicine)",
     "experience": "12 Years",
@@ -19,7 +19,7 @@
   {
     "_id": "doc-in-002",
     "name": "Dr. Priya Nair",
-    "email": "priya.nair@prescripto.in",
+    "email": "priya.nair@careplus.in",
     "speciality": "Gynecologist",
     "degree": "MBBS, MS (OBG)",
     "experience": "9 Years",
@@ -36,7 +36,7 @@
   {
     "_id": "doc-in-003",
     "name": "Dr. Vikram Patel",
-    "email": "vikram.patel@prescripto.in",
+    "email": "vikram.patel@careplus.in",
     "speciality": "Dermatologist",
     "degree": "MBBS, MD (Dermatology)",
     "experience": "7 Years",
@@ -53,7 +53,7 @@
   {
     "_id": "doc-in-004",
     "name": "Dr. Ananya Deshmukh",
-    "email": "ananya.deshmukh@prescripto.in",
+    "email": "ananya.deshmukh@careplus.in",
     "speciality": "Pediatricians",
     "degree": "MBBS, MD (Pediatrics)",
     "experience": "8 Years",
@@ -70,7 +70,7 @@
   {
     "_id": "doc-in-005",
     "name": "Dr. Arvind Kulkarni",
-    "email": "arvind.kulkarni@prescripto.in",
+    "email": "arvind.kulkarni@careplus.in",
     "speciality": "Neurologist",
     "degree": "MBBS, DM (Neurology)",
     "experience": "14 Years",
@@ -87,7 +87,7 @@
   {
     "_id": "doc-in-006",
     "name": "Dr. Meera Iyer",
-    "email": "meera.iyer@prescripto.in",
+    "email": "meera.iyer@careplus.in",
     "speciality": "Gastroenterologist",
     "degree": "MBBS, DM (Gastroenterology)",
     "experience": "10 Years",
@@ -105,7 +105,7 @@
   {
     "_id": "doc-in-007",
     "name": "Dr. Kavita Rao",
-    "email": "kavita.rao@prescripto.in",
+    "email": "kavita.rao@careplus.in",
     "speciality": "Dental",
     "degree": "BDS, MDS (Orthodontics)",
     "experience": "9 Years",
@@ -123,7 +123,7 @@
   {
     "_id": "doc-in-008",
     "name": "Dr. Siddharth Verma",
-    "email": "siddharth.verma@prescripto.in",
+    "email": "siddharth.verma@careplus.in",
     "speciality": "Dental",
     "degree": "BDS, MDS (Prosthodontics)",
     "experience": "6 Years",
